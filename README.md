@@ -8,6 +8,8 @@ A lightweight AI translation plugin for Neovim.
 - Translate the word under your cursor or text selected in Visual mode
 - Save the original text and its translation to a two-column CSV file whenever you like
 
+[demo](https://private-user-images.githubusercontent.com/87841757/748558786-d1835f99-1455-44b2-ab45-b81bb3916b71.mov?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTc2MTE3ODYsIm5iZiI6MTc5NzYxMTQ4NiwicGF0aCI6Ii84Nzg0MTc1Ny83NDg1NTg3ODYtZDE4MzVmOTktMTQ1NS00NGIyLWFiNDUtYjgxYmIzOTE2YjcxLm1vdj9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEyMTglMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMjE4VDE2MzEyNlomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTFiZjI4NmFkZGRhMTY4OTg3NTMxY2E3MmZiN2YwYzA0YWNjMzNmZmMxNTk5MDUzM2Q3YTE1NjRjNTQxY2U0NDUmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT12aWRlbyUyRnF1aWNrdGltZSJ9.hjCaUqdL_JPeXFcCtFU1gJv-X3rXucNdHRAsbL-2fxg)
+
 ## Requirements
 
 - Neovim 0.10+ with `vim.system()` and `getregion()`
@@ -29,7 +31,7 @@ translate.setup({
   url = "https://api.deepseek.com/chat/completions",
   model = "deepseek-flash",
   api_key = vim.env.DEEPSEEK_API_KEY,
-  collection = { path = "~/Downloads/translations.csv" },
+  collection = { path = "~/Documents/translations.csv" },
 })
 
 vim.keymap.set({ "n", "x" }, "<leader>at", function()
@@ -49,7 +51,7 @@ end, { desc = "Save translation" })
     url = "https://api.deepseek.com/chat/completions",
     model = "deepseek-flash",
     api_key = vim.env.DEEPSEEK_API_KEY,
-    collection = { path = "~/Downloads/translations.csv" },
+    collection = { path = "~/Documents/translations.csv" },
   },
   keys = {
     { "<leader>at", function() require("translate").translate() end, mode = { "n", "x" }, desc = "Translate" },
@@ -73,7 +75,7 @@ require("translate").setup({
 
   -- CSV collection
   collection = {
-    path = nil, -- e.g. "~/Downloads/translations.csv". If unset, save() warns you, but translation still works.
+    path = nil, -- e.g. "~/Documents/translations.csv". If unset, save() warns you, but translation still works.
   },
 
   -- Word selection and floating window

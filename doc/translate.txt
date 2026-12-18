@@ -46,7 +46,7 @@ vim.pack: >
     url = "https://api.deepseek.com/chat/completions",
     model = "deepseek-flash",
     api_key = vim.env.DEEPSEEK_API_KEY,
-    collection = { path = "~/Downloads/translations.csv" },
+    collection = { path = "~/Documents/translations.csv" },
   })
 
   vim.keymap.set({ "n", "x" }, "<leader>at", function()
@@ -65,7 +65,7 @@ lazy.nvim: >
       url = "https://api.deepseek.com/chat/completions",
       model = "deepseek-flash",
       api_key = vim.env.DEEPSEEK_API_KEY,
-      collection = { path = "~/Downloads/translations.csv" },
+      collection = { path = "~/Documents/translations.csv" },
     },
     keys = {
       { "<leader>at", function() require("translate").translate() end, mode = { "n", "x" }, desc = "Translate" },
@@ -94,7 +94,7 @@ written in Chinese and is translated into English here for reference. >
 
     -- CSV collection
     collection = {
-      path = nil, -- e.g. "~/Downloads/translations.csv". If unset, save()
+      path = nil, -- e.g. "~/Documents/translations.csv". If unset, save()
                   -- warns you, but translation still works.
     },
 
