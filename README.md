@@ -12,7 +12,7 @@ A lightweight AI translation plugin for Neovim.
 
 ## Requirements
 
-- Neovim 0.10+ with `vim.system()` and `getregion()`
+- Neovim 0.10+
 - `curl` available in your `PATH`
 - A local or remote service compatible with the OpenAI Chat Completions API
 - No third-party Neovim plugins are required
@@ -64,7 +64,7 @@ end, { desc = "Save translation" })
 
 Set the environment variable before starting Neovim, or supply your API key another way. The plugin passes the key to `curl` through standard input.
 
-The following example shows the default settings. The built-in prompt is written in Chinese and is translated into English here for reference.
+The following example shows the default settings. The built-in prompt is written in Chinese.
 
 ```lua
 require("translate").setup({
@@ -108,7 +108,7 @@ The installation examples above define these mappings:
 
 Lua API: `require("translate").translate()` and `require("translate").save()`.
 
-## Saving to CSV
+## Save to CSV
 
 `save()` saves the **last successful translation in the current Neovim session** and its original text, even after the floating window closes. Switching files or closing the window does not clear the result. A new request replaces it only when it succeeds. Saving never sends another request to the model.
 

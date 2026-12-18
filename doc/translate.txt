@@ -18,7 +18,7 @@ CONTENTS                                                  *translate-contents*
   Install..................................................|translate-install|
   Configuration....................................|..translate-configuration|
   Usage......................................................|translate-usage|
-  Saving to CSV...............................................|translate-save|
+  Save to CSV.................................................|translate-save|
   How it works........................................|translate-how-it-works|
   FAQ..........................................................|translate-faq|
   License..................................................|translate-license|
@@ -136,7 +136,7 @@ The installation examples above define these mappings:
 Lua API: `require("translate").translate()` and `require("translate").save()`.
 
 ==============================================================================
-SAVING TO CSV                                                 *translate-save*
+SAVE TO CSV                                                   *translate-save*
 
 `save()` saves the *last successful translation in the current Neovim session*
 and its original text, even after the floating window closes. Switching files
