@@ -18,6 +18,8 @@ end
 function M.open(config, on_close)
   local source, source_buf = api.nvim_get_current_win(), api.nvim_get_current_buf()
   local cursor = api.nvim_win_get_cursor(source)
+  local source_config = api.nvim_win_get_config(source)
+  local zindex = source_config.relative ~= "" and (source_config.zindex or 50) + 1 or 50
   local buf = api.nvim_create_buf(false, true)
   vim.bo[buf].bufhidden = "wipe"
   local win = api.nvim_open_win(buf, false, {
@@ -29,6 +31,7 @@ function M.open(config, on_close)
     style = "minimal",
     border = "none",
     focusable = false,
+    zindex = zindex,
   })
   local group = api.nvim_create_augroup("translate_" .. buf, {})
   local timer = vim.uv.new_timer()
