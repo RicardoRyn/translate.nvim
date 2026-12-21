@@ -36,6 +36,7 @@ function M.open(config, on_close)
   local group = api.nvim_create_augroup("translate_" .. buf, {})
   local timer = vim.uv.new_timer()
   local closed = false
+  local shown = false
 
   local function stop_spinner()
     if not timer then
@@ -53,6 +54,9 @@ function M.open(config, on_close)
     closed = true
     stop_spinner()
     api.nvim_del_augroup_by_id(group)
+    if api.nvim_get_current_win() == win and api.nvim_win_is_valid(source) then
+      api.nvim_set_current_win(source)
+    end
     on_close()
     if api.nvim_win_is_valid(win) then
       api.nvim_win_close(win, true)
@@ -113,7 +117,8 @@ function M.open(config, on_close)
       end,
     })
   end
-  vim.keymap.set("n", "q", close, { buffer = buf, silent = true })
+  vim.keymap.set({ "n", "x" }, "q", close, { buffer = buf, silent = true })
+  vim.keymap.set("n", "<Esc>", close, { buffer = buf, silent = true })
 
   local function show(text)
     stop_spinner()
@@ -123,12 +128,21 @@ function M.open(config, on_close)
     vim.bo[buf].modifiable = false
     api.nvim_win_set_config(win, { width = width, height = height, border = "rounded", focusable = true })
     vim.wo[win].wrap = true
+    shown = true
     if config.enter_flexible_window then
       api.nvim_set_current_win(win)
     end
   end
 
-  return { close = close, show = show, is_current = is_current }
+  local function enter()
+    if closed or not shown or not api.nvim_win_is_valid(win) or not api.nvim_win_is_valid(source) then
+      return false
+    end
+    api.nvim_set_current_win(win)
+    return true
+  end
+
+  return { close = close, show = show, is_current = is_current, enter = enter }
 end
 
 return M

@@ -102,11 +102,15 @@ The installation examples above define these mappings:
 
 | Mapping      | Mode   | Action                                      |
 | ------------ | ------ | ------------------------------------------- |
-| `<leader>at` | Normal | Translate the word under the cursor         |
+| `<leader>at` | Normal | Translate the word under the cursor, or enter an open translation |
 | `<leader>at` | Visual | Translate the selected text                 |
 | `<leader>as` | Normal | Save the last successful translation to CSV |
 
 Lua API: `require("translate").translate()` and `require("translate").save()`.
+
+When a translation result is still open, running `<leader>at` again enters its floating window instead of starting another request. 
+This is useful with `exit_on_move = false`: move the cursor, then run the mapping again to focus the result for copying.
+Press `q` or `<Esc>` in the floating window to close it and return to the source window.
 
 ## Save to CSV
 
@@ -137,7 +141,7 @@ When you call `require("translate").translate()`, the plugin:
 - **How do I change the target language?** Set `prompt` in `setup()`, for example `prompt = "Translate the input into Spanish. Return only the translation."`
 - **Will translating change my file or clipboard?** No. The translation appears in a floating window without replacing the selection or copying the result.
 - **Why does the translation disappear when I move?** By default, moving the cursor cancels a pending request or closes the result. Set `exit_on_move = false` to keep it open while you read.
-- **How do I scroll through a long translation?** Set `enter_flexible_window = true` to focus the result window automatically. Use your usual scrolling keys and press `q` to close it.
+- **How do I scroll through a long translation?** Set `enter_flexible_window = true` to focus the result window automatically, or run `<leader>at` again while the result is open. Use your usual scrolling keys and press `q` or `<Esc>` to close it.
 
 ## License
 

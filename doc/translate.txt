@@ -129,11 +129,18 @@ USAGE                                                        *translate-usage*
 
 The installation examples above define these mappings:
 
-- `<leader>at` (Normal) - Translate the word under the cursor.
+- `<leader>at` (Normal) - Translate the word under the cursor, or enter an
+  open translation result.
 - `<leader>at` (Visual) - Translate the selected text.
 - `<leader>as` (Normal) - Save the last successful translation to CSV.
 
 Lua API: `require("translate").translate()` and `require("translate").save()`.
+
+When a translation result is still open, running `<leader>at` again enters its
+floating window instead of starting another request. This is useful with
+`exit_on_move = false`: move the cursor, then run the mapping again to focus
+the result for copying. Press `q` or `<Esc>` in the floating window to close
+it and return to the source window.
 
 ==============================================================================
 SAVE TO CSV                                                   *translate-save*
@@ -190,8 +197,9 @@ FAQ                                                            *translate-faq*
   cursor cancels a pending request or closes the result. Set
   `exit_on_move = false` to keep it open while you read.
 - How do I scroll through a long translation? Set
-  `enter_flexible_window = true` to focus the result window automatically.
-  Use your usual scrolling keys and press `q` to close it.
+  `enter_flexible_window = true` to focus the result window automatically, or
+  run `<leader>at` again while the result is open. Use your usual scrolling
+  keys and press `q` or `<Esc>` to close it.
 
 ==============================================================================
 LICENSE                                                    *translate-license*

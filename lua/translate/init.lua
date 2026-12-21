@@ -23,10 +23,6 @@ local function notify(message, level)
   vim.notify(message, level or vim.log.levels.INFO, { title = TITLE })
 end
 
-function M.setup(opts)
-  config = vim.tbl_deep_extend("force", {}, defaults, opts or {})
-end
-
 local function query_text()
   local mode = vim.fn.mode()
   if mode == "v" or mode == "V" or mode == "\22" then
@@ -59,8 +55,15 @@ local function config_error()
   end
 end
 
+function M.setup(opts)
+  config = vim.tbl_deep_extend("force", {}, defaults, opts or {})
+end
+
 function M.translate()
   local text = query_text()
+  if active and active.view.enter() then
+    return
+  end
   if not text or not text:find("%S") then
     return
   end
