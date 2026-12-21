@@ -1,5 +1,7 @@
 local M = {}
 
+local TITLE = "translate.nvim"
+
 local defaults = {
   prompt = [[你是一名专业翻译人员。请将用户提供的文本翻译成中文；如果文本已经是中文，则将其翻译成英文。
 规则：
@@ -18,7 +20,7 @@ local config = defaults
 local active, last_result
 
 local function notify(message, level)
-  vim.notify("translate.nvim: " .. message, level or vim.log.levels.INFO)
+  vim.notify(message, level or vim.log.levels.INFO, { title = TITLE })
 end
 
 function M.setup(opts)
