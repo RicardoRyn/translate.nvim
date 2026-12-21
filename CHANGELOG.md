@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.3](https://github.com/RicardoRyn/translate.nvim/compare/v0.0.2...v0.0.3) (2026-12-21)
+
+
+### Code Refactoring
+
+* **notify:** use title option for notifications ([f02719f](https://github.com/RicardoRyn/translate.nvim/commit/f02719f81c55aac6e6551c77abe7ead8938cbcc8))
+
 ## [0.0.2](https://github.com/RicardoRyn/translate.nvim/compare/v0.0.1...v0.0.2) (2026-12-20)
 
 
