@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.4](https://github.com/RicardoRyn/translate.nvim/compare/v0.0.3...v0.0.4) (2026-12-21)
+
+
+### Features
+
+* **ui:** focus open translation with mapping ([e8c2040](https://github.com/RicardoRyn/translate.nvim/commit/e8c20401197b0391860a705879ed648c59adb901))
+
 ## [0.0.3](https://github.com/RicardoRyn/translate.nvim/compare/v0.0.2...v0.0.3) (2026-12-21)
 
 
