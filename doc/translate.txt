@@ -8,6 +8,8 @@ This plugin is in alpha. APIs, configuration and behavior may change.
 translate.nvim is a lightweight AI translation plugin for Neovim.
 
 - Translate the word under your cursor or text selected in Visual mode.
+- Reuse a translation from the current session: the same text is shown from
+  memory instead of a new request.
 - Save the original text and its translation to a two-column CSV file
   whenever you like.
 
@@ -168,17 +170,20 @@ When you call `require("translate").translate()`, the plugin:
 1. Reads the source text. In Normal mode, it gets the word under the cursor
    with `vim.fn.expand("<cword>")`. In Visual mode, it reads the selection
    with `vim.fn.getregion()` and returns to Normal mode.
-2. Builds the messages. It sends `prompt` unchanged as the `system` message
+2. Checks the cache. If the same source text was already translated in this
+   session, it shows the stored translation, without
+   contacting the model.
+3. Builds the messages. It sends `prompt` unchanged as the `system` message
    and the source text as the `user` message. The prompt controls the
    translation direction and style. The plugin adds no conversation history
    or formatting instructions.
-3. Sends one asynchronous request. It uses `vim.system()` to run `curl`
+4. Sends one asynchronous request. It uses `vim.system()` to run `curl`
    against the configured Chat Completions endpoint. A spinner appears near
    the cursor while you wait, and Neovim stays responsive.
-4. Displays the translation. Once the full response arrives, the plugin
+5. Displays the translation. Once the full response arrives, the plugin
    parses the API's JSON response and displays `choices[1].message.content`
    as plain text in a floating window near the cursor. It keeps the source
-   text and translation in memory for `save()`.
+   text and translation in memory for `save()` and the cache.
 
 ==============================================================================
 FAQ                                                            *translate-faq*
@@ -200,6 +205,10 @@ FAQ                                                            *translate-faq*
   `enter_flexible_window = true` to focus the result window automatically, or
   run `<leader>at` again while the result is open. Use your usual scrolling
   keys and press `q` or `<Esc>` to close it.
+- Are repeated translations cached? Yes, in memory for the current Neovim
+  session. The same text is shown again without a request. The cache keeps at
+  most 100 texts, drops the least recently used one when full, and is cleared
+  when Neovim exits.
 
 ==============================================================================
 LICENSE                                                    *translate-license*

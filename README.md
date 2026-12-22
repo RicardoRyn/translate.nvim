@@ -6,6 +6,7 @@
 A lightweight AI translation plugin for Neovim.
 
 - Translate the word under your cursor or text selected in Visual mode
+- Reuse a translation from the current session: the same text is shown from memory instead of a new request
 - Save the original text and its translation to a two-column CSV file whenever you like
 
 [demo](https://private-user-images.githubusercontent.com/87841757/748558786-d1835f99-1455-44b2-ab45-b81bb3916b71.mov?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTc2MTE3ODYsIm5iZiI6MTc5NzYxMTQ4NiwicGF0aCI6Ii84Nzg0MTc1Ny83NDg1NTg3ODYtZDE4MzVmOTktMTQ1NS00NGIyLWFiNDUtYjgxYmIzOTE2YjcxLm1vdj9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEyMTglMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMjE4VDE2MzEyNlomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTFiZjI4NmFkZGRhMTY4OTg3NTMxY2E3MmZiN2YwYzA0YWNjMzNmZmMxNTk5MDUzM2Q3YTE1NjRjNTQxY2U0NDUmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT12aWRlbyUyRnF1aWNrdGltZSJ9.hjCaUqdL_JPeXFcCtFU1gJv-X3rXucNdHRAsbL-2fxg)
@@ -130,9 +131,10 @@ sustain,维持
 When you call `require("translate").translate()`, the plugin:
 
 1. **Reads the source text.** In Normal mode, it gets the word under the cursor with `vim.fn.expand("<cword>")`. In Visual mode, it reads the selection with `vim.fn.getregion()` and returns to Normal mode.
-2. **Builds the messages.** It sends `prompt` unchanged as the `system` message and the source text as the `user` message. The prompt controls the translation direction and style. The plugin adds no conversation history or formatting instructions.
-3. **Sends one asynchronous request.** It uses `vim.system()` to run `curl` against the configured Chat Completions endpoint. A spinner appears near the cursor while you wait, and Neovim stays responsive.
-4. **Displays the translation.** Once the full response arrives, the plugin parses the API's JSON response and displays `choices[1].message.content` as plain text in a floating window near the cursor. It keeps the source text and translation in memory for `save()`.
+2. **Checks the cache.** If the same source text was already translated in this session, it shows the stored translation, without contacting the model.
+3. **Builds the messages.** It sends `prompt` unchanged as the `system` message and the source text as the `user` message. The prompt controls the translation direction and style. The plugin adds no conversation history or formatting instructions.
+4. **Sends one asynchronous request.** It uses `vim.system()` to run `curl` against the configured Chat Completions endpoint. A spinner appears near the cursor while you wait, and Neovim stays responsive.
+5. **Displays the translation.** Once the full response arrives, the plugin parses the API's JSON response and displays `choices[1].message.content` as plain text in a floating window near the cursor. It keeps the source text and translation in memory for `save()` and the cache.
 
 ## FAQ
 
@@ -142,6 +144,7 @@ When you call `require("translate").translate()`, the plugin:
 - **Will translating change my file or clipboard?** No. The translation appears in a floating window without replacing the selection or copying the result.
 - **Why does the translation disappear when I move?** By default, moving the cursor cancels a pending request or closes the result. Set `exit_on_move = false` to keep it open while you read.
 - **How do I scroll through a long translation?** Set `enter_flexible_window = true` to focus the result window automatically, or run `<leader>at` again while the result is open. Use your usual scrolling keys and press `q` or `<Esc>` to close it.
+- **Are repeated translations cached?** Yes, in memory for the current Neovim session. The same text is shown again without a request. The cache keeps at most 100 texts, drops the least recently used one when full, and is cleared when Neovim exits.
 
 ## License
 

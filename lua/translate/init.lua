@@ -67,6 +67,9 @@ function M.translate()
   if not text or not text:find("%S") then
     return
   end
+  -- Cache key ignores surrounding whitespace and line endings so the same text
+  -- selected in different ways shares one translation; the request keeps it.
+  local key = text:gsub("\r\n", "\n"):gsub("^%s+", ""):gsub("%s+$", "")
   local err = config_error()
   if err then
     return notify(err, vim.log.levels.ERROR)
@@ -86,6 +89,13 @@ function M.translate()
     end
   end)
 
+  local cache = require("translate.cache")
+  local cached = cache.get(key)
+  if cached then
+    last_result = { queryText = text, translatedResult = cached }
+    return task.view.show(cached)
+  end
+
   task.job = require("translate.client").request(config, text, function(result, err)
     if active ~= task then
       return
@@ -99,6 +109,7 @@ function M.translate()
       return notify(err, vim.log.levels.ERROR)
     end
     last_result = { queryText = text, translatedResult = result }
+    cache.put(key, result)
     task.view.show(result)
   end)
 end
