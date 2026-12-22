@@ -8,15 +8,15 @@ A lightweight AI translation plugin for Neovim.
 - Translate the word under your cursor or text selected in Visual mode
 - Reuse a translation from the current session: the same text is shown from memory instead of a new request
 - Save the original text and its translation to a two-column CSV file whenever you like
+- No third-party Neovim plugins are required
 
-[demo](https://private-user-images.githubusercontent.com/87841757/748558786-d1835f99-1455-44b2-ab45-b81bb3916b71.mov?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTc2MTE3ODYsIm5iZiI6MTc5NzYxMTQ4NiwicGF0aCI6Ii84Nzg0MTc1Ny83NDg1NTg3ODYtZDE4MzVmOTktMTQ1NS00NGIyLWFiNDUtYjgxYmIzOTE2YjcxLm1vdj9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEyMTglMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMjE4VDE2MzEyNlomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTFiZjI4NmFkZGRhMTY4OTg3NTMxY2E3MmZiN2YwYzA0YWNjMzNmZmMxNTk5MDUzM2Q3YTE1NjRjNTQxY2U0NDUmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT12aWRlbyUyRnF1aWNrdGltZSJ9.hjCaUqdL_JPeXFcCtFU1gJv-X3rXucNdHRAsbL-2fxg)
+[demo](https://private-user-images.githubusercontent.com/87841757/757137992-1600e69a-8118-4cd0-bcbf-d19a1dbc4519.mp4?jwt=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3OTgxMDk4MzIsIm5iZiI6MTc5ODEwOTUzMiwicGF0aCI6Ii84Nzg0MTc1Ny83NTcxMzc5OTItMTYwMGU2OWEtODExOC00Y2QwLWJjYmYtZDE5YTFkYmM0NTE5Lm1wND9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNjEyMjQlMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjYxMjI0VDEwNTIxMlomWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTI5Mzc4NDlmOTcxZjQzZjBhZDI5ZDg4MTA2MDhjOTNkMGNlOTllODgwYzdmY2UwNTEyZjI4MzVlNDc2ODk3NzkmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0JnJlc3BvbnNlLWNvbnRlbnQtdHlwZT12aWRlbyUyRm1wNCJ9.R48-aubzi2Wpfj4XfhSm6IeUn73ls9BIHx7syQcgjlQ)
 
 ## Requirements
 
 - Neovim 0.10+
 - `curl` available in your `PATH`
 - A local or remote service compatible with the OpenAI Chat Completions API
-- No third-party Neovim plugins are required
 
 ## Install
 
@@ -101,15 +101,15 @@ require("translate").setup({
 
 The installation examples above define these mappings:
 
-| Mapping      | Mode   | Action                                      |
-| ------------ | ------ | ------------------------------------------- |
+| Mapping      | Mode   | Action                                                            |
+| ------------ | ------ | ----------------------------------------------------------------- |
 | `<leader>at` | Normal | Translate the word under the cursor, or enter an open translation |
-| `<leader>at` | Visual | Translate the selected text                 |
-| `<leader>as` | Normal | Save the last successful translation to CSV |
+| `<leader>at` | Visual | Translate the selected text                                       |
+| `<leader>as` | Normal | Save the last successful translation to CSV                       |
 
 Lua API: `require("translate").translate()` and `require("translate").save()`.
 
-When a translation result is still open, running `<leader>at` again enters its floating window instead of starting another request. 
+When a translation result is still open, running `<leader>at` again enters its floating window instead of starting another request.
 This is useful with `exit_on_move = false`: move the cursor, then run the mapping again to focus the result for copying.
 Press `q` or `<Esc>` in the floating window to close it and return to the source window.
 

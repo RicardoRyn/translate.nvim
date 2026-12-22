@@ -12,6 +12,7 @@ translate.nvim is a lightweight AI translation plugin for Neovim.
   memory instead of a new request.
 - Save the original text and its translation to a two-column CSV file
   whenever you like.
+- No third-party Neovim plugins are required
 
 ==============================================================================
 CONTENTS                                                  *translate-contents*
@@ -31,7 +32,6 @@ REQUIREMENTS                                          *translate-requirements*
 - Neovim 0.10+ with `vim.system()` and `getregion()`
 - `curl` available in your `PATH`
 - A local or remote service compatible with the OpenAI Chat Completions API
-- No third-party Neovim plugins are required
 
 ==============================================================================
 INSTALL                                                    *translate-install*
