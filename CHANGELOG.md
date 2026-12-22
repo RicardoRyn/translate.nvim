@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.0.5](https://github.com/RicardoRyn/translate.nvim/compare/v0.0.4...v0.0.5) (2026-12-22)
+
+
+### Features
+
+* **cache:** add LRU cache for translations ([c70339c](https://github.com/RicardoRyn/translate.nvim/commit/c70339c82ca267a2aca60470c87e21727698ce99)), closes [#6](https://github.com/RicardoRyn/translate.nvim/issues/6)
+
 ## [0.0.4](https://github.com/RicardoRyn/translate.nvim/compare/v0.0.3...v0.0.4) (2026-12-21)
 
 
