@@ -148,4 +148,4 @@ When you call `require("translate").translate()`, the plugin:
 
 ## License
 
-[MITNC-1.0](LICENSE)
+[MITNC-1.1](LICENSE)
